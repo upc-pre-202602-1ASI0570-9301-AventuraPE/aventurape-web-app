@@ -29,29 +29,8 @@ export default {
         {label: "Al menos un número", met: false},
         {label: "Al menos un carácter especial", met: false}
       ],
-      recaptchaVerified: false,
+      recaptchaVerified: true,
       recaptchaToken: ""
-    };
-  },
-  mounted() {
-    // Load reCAPTCHA script if not already loaded
-    if (!document.querySelector('script[src="https://www.google.com/recaptcha/api.js"]')) {
-      const recaptchaScript = document.createElement('script');
-      recaptchaScript.setAttribute('src', 'https://www.google.com/recaptcha/api.js');
-      document.head.appendChild(recaptchaScript);
-    }
-
-    // Define callback functions in window scope
-    window.onRecaptchaVerify = (token) => {
-      this.recaptchaVerified = true;
-      this.recaptchaToken = token;
-      console.log("reCAPTCHA verified:", token);
-    };
-
-    window.onRecaptchaExpired = () => {
-      this.recaptchaVerified = false;
-      this.recaptchaToken = "";
-      console.log("reCAPTCHA expired");
     };
   },
   methods: {
@@ -281,18 +260,6 @@ export default {
             <label for="role">Tipo de Cuenta</label>
           </div>
           <small v-if="submitted && !role" class="p-invalid">El tipo de cuenta es obligatorio.</small>
-        </div>
-        <div class="recaptcha-container">
-          <div
-              id="recaptcha-container"
-              class="g-recaptcha"
-              data-sitekey="6LfQ4CUrAAAAALzMwFCAy740fAgfLqh0OgiIK51-"
-              data-callback="onRecaptchaVerify"
-              data-expired-callback="onRecaptchaExpired">
-          </div>
-          <small v-if="submitted && !recaptchaVerified" class="p-invalid">
-            Por favor verifique que no es un robot
-          </small>
         </div>
         <div class="registration-question">
           <router-link to="/sign-in-admin" class="register-link">

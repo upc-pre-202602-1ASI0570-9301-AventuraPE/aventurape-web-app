@@ -9,23 +9,8 @@ export default {
       username: "",
       password: "",
       submitted: false,
-      recaptchaVerified: false,
+      recaptchaVerified: true,
       recaptchaToken: ""
-    };
-  },
-  mounted() {
-    const recaptchaScript = document.createElement('script');
-    recaptchaScript.setAttribute('src', 'https://www.google.com/recaptcha/api.js');
-    document.head.appendChild(recaptchaScript);
-
-    window.onRecaptchaVerify = (token) => {
-      this.recaptchaVerified = true;
-      this.recaptchaToken = token;
-    };
-
-    window.onRecaptchaExpired = () => {
-      this.recaptchaVerified = false;
-      this.recaptchaToken = "";
     };
   },
   methods: {
@@ -69,15 +54,6 @@ export default {
             <label for="password">Contraseña</label>
           </div>
           <small v-if="submitted && !password" class="p-invalid">Contraseña es requerida</small>
-        </div>
-        <div class="recaptcha-container">
-          <div
-              class="g-recaptcha"
-              data-sitekey="6LfQ4CUrAAAAALzMwFCAy740fAgfLqh0OgiIK51-"
-              data-callback="onRecaptchaVerify"
-              data-expired-callback="onRecaptchaExpired">
-          </div>
-          <small v-if="submitted && !recaptchaVerified" class="p-invalid">Por favor verifique que no es un robot</small>
         </div>
         <div class="registration-question">
           <router-link style="text-decoration: none !important;" :to="{ path: '/sign-up-admin' }">
