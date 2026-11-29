@@ -4,6 +4,7 @@ import { useRoute, useRouter } from 'vue-router';
 import Cookies from 'js-cookie';
 import http from '@/shared/services/http-common.js';
 import { useAuthenticationStore } from '@/domains/IAM/services/authentication.store.js';
+import '@/domains/assistant/styles/ai-theme.css';
 
 const STORAGE_KEY = 'aventi-chat';
 const MAX_CHARS = 500;
@@ -232,6 +233,7 @@ watch(open, v => v && scrollDown());
 }
 
 .aventi-fab {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -239,16 +241,36 @@ watch(open, v => v && scrollDown());
   padding: 14px 20px;
   border: none;
   border-radius: 999px;
-  background: var(--primary-color, #765532);
+  background: linear-gradient(120deg var(--ai-in-oklab), var(--ai-violet, #5b3df5), var(--ai-teal, #0b7f77));
   color: #fff;
   font: inherit;
   font-weight: 700;
   cursor: pointer;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
-  transition: transform 0.15s ease, background 0.15s ease;
+  box-shadow: 0 10px 26px -8px rgb(91 61 245 / 0.8);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, scale 0.15s ease;
 }
-.aventi-fab:hover { background: #5f4426; transform: translateY(-2px); }
+.aventi-fab:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -8px rgb(91 61 245 / 0.95); }
+.aventi-fab:active { scale: 0.97; }
 .aventi-fab .pi { font-size: 1.15rem; }
+/* dos ondas al cargar la página para que se note dónde está el asistente; luego queda quieto */
+.aventi-fab::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 0 2px var(--ai-violet, #5b3df5);
+  opacity: 0;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .aventi-fab::before { animation: aventi-ping 1.3s ease-out 0.6s 2; }
+}
+@keyframes aventi-ping {
+  from { opacity: 0.7; scale: 1; }
+  to { opacity: 0; scale: 1.35 1.7; }
+}
+.aventi :where(button, input, a):focus-visible { outline: 3px solid var(--ai-violet, #5b3df5); outline-offset: 3px; }
+.aventi-header :where(button):focus-visible { outline-color: var(--ai-mint, #7ef0e0); }
 
 .aventi-panel {
   position: absolute;
@@ -262,7 +284,7 @@ watch(open, v => v && scrollDown());
   background: #fff;
   border-radius: 18px;
   overflow: hidden;
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.28);
+  box-shadow: 0 1px 2px rgb(21 15 46 / 0.2), 0 24px 60px -18px rgb(91 61 245 / 0.7);
 }
 
 .aventi-header {
@@ -270,7 +292,10 @@ watch(open, v => v && scrollDown());
   align-items: center;
   gap: 10px;
   padding: 12px 14px;
-  background: var(--primary-color, #765532);
+  background:
+    radial-gradient(70% 140% at 0% 0%, rgb(91 61 245 / 0.6), transparent 60%),
+    radial-gradient(60% 140% at 100% 100%, rgb(11 127 119 / 0.7), transparent 60%),
+    var(--ai-night, #150f2e);
   color: #fff;
 }
 .aventi-avatar {
@@ -279,7 +304,8 @@ watch(open, v => v && scrollDown());
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.2);
+  background: conic-gradient(from 210deg var(--ai-in-oklab), var(--ai-violet, #5b3df5), var(--ai-teal, #0b7f77), var(--ai-violet-deep, #3d2bb8), var(--ai-violet, #5b3df5));
+  box-shadow: 0 0 0 3px rgb(185 166 255 / 0.25), 0 0 20px rgb(126 240 224 / 0.45);
   font-size: 1.2rem;
 }
 .aventi-title { display: flex; flex-direction: column; flex: 1; line-height: 1.2; }
@@ -299,12 +325,18 @@ watch(open, v => v && scrollDown());
   flex: 1;
   overflow-y: auto;
   padding: 14px;
-  background: #faf6f2;
+  background: var(--ai-tint, #f4f1ff);
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
 .aventi-row { display: flex; }
+@media (prefers-reduced-motion: no-preference) {
+  .aventi-row { animation: aventi-in 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+}
+@keyframes aventi-in {
+  from { opacity: 0; translate: 0 10px; scale: 0.97; }
+}
 .aventi-row.is-user { justify-content: flex-end; }
 .aventi-bubble {
   max-width: 86%;
@@ -312,14 +344,15 @@ watch(open, v => v && scrollDown());
   border-radius: 16px;
   font-size: 0.92rem;
   line-height: 1.45;
-  color: #333;
+  color: var(--ai-ink, #2a1b5e);
   background: #fff;
-  border: 1px solid #eadfd2;
+  border: 1px solid #e3dcfb;
   border-bottom-left-radius: 4px;
+  box-shadow: 0 1px 2px rgb(42 27 94 / 0.06);
   word-wrap: break-word;
 }
 .is-user .aventi-bubble {
-  background: var(--primary-color, #765532);
+  background: linear-gradient(135deg var(--ai-in-oklab), var(--ai-violet, #5b3df5), var(--ai-violet-deep, #3d2bb8));
   color: #fff;
   border: none;
   border-bottom-left-radius: 16px;
@@ -330,7 +363,7 @@ watch(open, v => v && scrollDown());
 .aventi-bubble :deep(p:last-child) { margin-bottom: 0; }
 .aventi-bubble :deep(ul) { margin: 4px 0 6px; padding-left: 18px; }
 .aventi-bubble :deep(li) { margin-bottom: 3px; }
-.aventi-bubble :deep(a) { color: #8a5a1f; font-weight: 700; text-decoration: underline; }
+.aventi-bubble :deep(a) { color: var(--ai-violet, #5b3df5); font-weight: 700; text-decoration: underline; }
 .is-user .aventi-bubble :deep(a) { color: #fff; }
 
 .aventi-typing { display: flex; gap: 5px; padding: 14px 16px; }
@@ -338,8 +371,11 @@ watch(open, v => v && scrollDown());
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #b79c7c;
+  background: var(--ai-violet, #5b3df5);
   animation: aventi-bounce 1.2s infinite ease-in-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .aventi-typing span { animation-duration: 3.6s; }
 }
 .aventi-typing span:nth-child(2) { animation-delay: 0.15s; }
 .aventi-typing span:nth-child(3) { animation-delay: 0.3s; }
@@ -352,45 +388,51 @@ watch(open, v => v && scrollDown());
 .aventi-chips button {
   text-align: left;
   padding: 9px 12px;
-  border: 1px solid var(--primary-light, #A88662);
+  border: 1.5px solid rgb(91 61 245 / 0.3);
   border-radius: 12px;
   background: #fff;
-  color: var(--primary-color, #765532);
+  color: var(--ai-ink, #2a1b5e);
   font: inherit;
   font-size: 0.87rem;
+  font-weight: 600;
   cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, scale 0.15s ease;
 }
-.aventi-chips button:hover { background: var(--primary-color, #765532); color: #fff; }
+.aventi-chips button:hover { background: var(--ai-violet, #5b3df5); border-color: var(--ai-violet, #5b3df5); color: #fff; }
+.aventi-chips button:active { scale: 0.98; }
 
 .aventi-form {
   display: flex;
   gap: 8px;
   padding: 10px 12px 4px;
   background: #fff;
-  border-top: 1px solid #eadfd2;
+  border-top: 1px solid #e3dcfb;
 }
 .aventi-form input {
   flex: 1;
   min-width: 0;
   padding: 10px 14px;
-  border: 1px solid #d9c9b5;
+  border: 1.5px solid rgb(91 61 245 / 0.3);
   border-radius: 999px;
   font: inherit;
   font-size: 0.9rem;
-  outline: none;
+  color: var(--ai-ink, #2a1b5e);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
-.aventi-form input:focus { border-color: var(--primary-color, #765532); }
+.aventi-form input:focus-visible { border-color: var(--ai-violet, #5b3df5); box-shadow: 0 0 0 5px rgb(91 61 245 / 0.12); outline-offset: 1px; }
 .aventi-form button {
   width: 42px;
   height: 42px;
   border: none;
   border-radius: 50%;
-  background: var(--primary-color, #765532);
+  background: linear-gradient(135deg var(--ai-in-oklab), var(--ai-violet, #5b3df5), var(--ai-teal, #0b7f77));
   color: #fff;
   cursor: pointer;
+  transition: scale 0.15s ease, opacity 0.15s ease;
 }
+.aventi-form button:active:not(:disabled) { scale: 0.93; }
 .aventi-form button:disabled { opacity: 0.45; cursor: default; }
-.aventi-note { margin: 0; padding: 4px 12px 8px; font-size: 0.7rem; text-align: center; color: #888; background: #fff; }
+.aventi-note { margin: 0; padding: 4px 12px 8px; font-size: 0.7rem; text-align: center; color: #6b6494; background: #fff; }
 
 .aventi-pop-enter-active, .aventi-pop-leave-active { transition: opacity 0.18s ease, transform 0.18s ease; }
 .aventi-pop-enter-from, .aventi-pop-leave-to { opacity: 0; transform: translateY(12px) scale(0.97); }

@@ -55,3 +55,33 @@ body {
   background-color: var(--primary-light);
   box-shadow: 0 4px 8px rgba(168, 134, 98, 0.3);
 }
+
+/* ---------- Mejoras generales (no cambian el diseño de las pantallas) ---------- */
+
+/* foco de teclado visible con el color de la marca; :where() no pisa los estilos de cada pantalla */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 3px;
+}
+
+/* controles nativos (checkbox, radio, barras) y selección de texto con el color de la marca */
+:root {
+  accent-color: var(--primary-color);
+}
+
+::selection {
+  background: var(--primary-light);
+  color: #fff;
+}
+
+/* los títulos reparten mejor sus líneas */
+:where(h1, h2, h3) {
+  text-wrap: balance;
+}
+
+/* desplazamiento suave solo si la persona no pidió reducir el movimiento */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}

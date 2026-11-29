@@ -71,7 +71,11 @@ const routes = [
 
 const router = createRouter({
   history: createWebHistory(),
-  routes
+  routes,
+  // cada pantalla nueva empieza arriba; con Atrás/Adelante se vuelve a donde se estaba
+  scrollBehavior(to, from, savedPosition) {
+    return savedPosition || { top: 0, behavior: 'instant' };
+  }
 });
 
 router.beforeEach(async (to, from, next) => {

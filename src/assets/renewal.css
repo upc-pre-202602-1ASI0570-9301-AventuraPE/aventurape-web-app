@@ -1,0 +1,870 @@
+/*
+ * RENOVACIÓN VISUAL DE AVENTURAPE
+ *
+ * Mismos colores de la marca (marrones y crema, con el ámbar de la carpa del logo como
+ * acento). Lo que cambia son los fondos: un atardecer andino con montañas como portada de
+ * cada pantalla y curvas de nivel, como en un mapa de trekking, detrás del contenido.
+ *
+ * Se carga después de modern.css y usa el mismo mecanismo: reglas con "#app" que se imponen
+ * a los estilos de cada pantalla. Para devolverle una pantalla a su diseño propio, basta
+ * borrar aquí su bloque.
+ */
+
+:root {
+  --earth-900: #2b1a0c;
+  --earth-800: #3a2413;
+  --earth-600: #6b4526;
+  --clay: #b5652f;
+  --amber: #f2a03d;
+  --amber-light: #ffc56b;
+  /* cordillera en tres planos, del más lejano al más cercano, con nieve en las cumbres */
+  --mountains: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1440 320%22 preserveAspectRatio=%22none%22%3E%3Cpath fill=%22%237a4a25%22 fill-opacity=%22.7%22 d=%22M0 215 120 140 215 195 355 80 470 185 600 110 755 205 900 90 1040 185 1180 120 1320 195 1440 130V320H0Z%22/%3E%3Cpath fill=%22%23fff3df%22 fill-opacity=%22.5%22 d=%22M355 80 388 105 372 112 352 100 338 114 326 102ZM900 90 931 113 915 120 897 108 884 121 872 110ZM600 110 624 128 611 133 598 124 588 134 579 126Z%22/%3E%3Cpath fill=%22%23452a14%22 fill-opacity=%22.92%22 d=%22M0 262 160 188 300 250 460 168 620 250 800 178 960 258 1120 188 1280 250 1440 198V320H0Z%22/%3E%3Cpath fill=%22%23241407%22 d=%22M0 302 200 250 420 296 640 240 860 300 1080 250 1300 296 1440 264V320H0Z%22/%3E%3C/svg%3E");
+}
+
+/* ---------- Fondo general: papel cálido con curvas de nivel ---------- */
+
+body {
+  background:
+    repeating-radial-gradient(ellipse 90% 70% at 105% 8%, transparent 0 46px, rgb(118 85 50 / 0.07) 46px 47.5px),
+    repeating-radial-gradient(ellipse 80% 90% at -10% 78%, transparent 0 58px, rgb(118 85 50 / 0.06) 58px 59.5px),
+    radial-gradient(900px 520px at 100% 0%, rgb(242 160 61 / 0.16), transparent 65%),
+    radial-gradient(800px 600px at 0% 100%, rgb(118 85 50 / 0.14), transparent 65%),
+    linear-gradient(180deg, #fbf6ee, #f3e9db);
+  background-attachment: fixed;
+}
+
+/* ---------- Portada con atardecer y montañas ---------- */
+
+#app :is(.home-header, .favorites-header, .hero-section, .search-hero) {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  max-width: none;
+  margin: 10px 0 34px;
+  padding: clamp(38px, 6.5vw, 84px) clamp(22px, 5vw, 64px) clamp(96px, 13vw, 168px);
+  border: none;
+  border-radius: 34px;
+  color: #fff;
+  text-align: left;
+  background:
+    radial-gradient(circle at 84% 26%, #ffe6ba 0 4.2%, rgb(255 200 124 / 0.75) 5.2%, rgb(255 170 90 / 0.28) 15%, transparent 33%),
+    linear-gradient(100deg, rgb(33 19 8 / 0.86) 0%, rgb(33 19 8 / 0.5) 46%, transparent 76%),
+    linear-gradient(165deg, var(--earth-800) 0%, var(--earth-600) 36%, var(--clay) 70%, #e79a4a 100%);
+  box-shadow:
+    0 2px 4px rgb(60 30 5 / 0.12),
+    0 34px 64px -32px rgb(60 30 5 / 0.75);
+}
+
+/* curvas de nivel sobre el cielo */
+#app :is(.home-header, .favorites-header, .hero-section, .search-hero)::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  transform: none;
+  background:
+    repeating-radial-gradient(ellipse 70% 90% at 12% 120%, transparent 0 26px, rgb(255 255 255 / 0.07) 26px 27.5px),
+    repeating-radial-gradient(ellipse 60% 80% at 96% -10%, transparent 0 34px, rgb(255 255 255 / 0.06) 34px 35.5px);
+  pointer-events: none;
+}
+
+/* cordillera al pie de la portada */
+#app :is(.home-header, .favorites-header, .hero-section, .search-hero)::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  z-index: -1;
+  width: auto;
+  height: clamp(96px, 15vw, 190px);
+  border-radius: 0;
+  transform: none;
+  background: var(--mountains) bottom / 100% 100% no-repeat;
+  pointer-events: none;
+}
+
+#app :is(.home-header, .favorites-header, .hero-section, .search-hero) > * {
+  position: relative;
+  z-index: 1;
+  margin-inline: 0;
+}
+
+#app :is(.home-header, .favorites-header, .search-hero) h1,
+#app .hero-section :is(h1, .page-title) {
+  max-width: 16ch;
+  margin: 0;
+  color: #fff;
+  font-size: clamp(2.3rem, 6.2vw, 4.3rem);
+  font-weight: 900;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  text-align: left;
+  text-shadow: 0 3px 26px rgb(20 10 2 / 0.45);
+  text-wrap: balance;
+}
+
+/* la palabra clave en ámbar, como el sol del fondo */
+#app :is(.home-header, .search-hero) h1 em {
+  font-style: normal;
+  color: var(--amber-light);
+}
+
+#app :is(.home-header, .favorites-header, .search-hero) p,
+#app .hero-section :is(p, .subtitle) {
+  max-width: 46ch;
+  margin: 16px 0 0;
+  color: #f8ead7;
+  font-size: clamp(1.05rem, 1.8vw, 1.3rem);
+  line-height: 1.5;
+  text-align: left;
+}
+
+#app .hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+  padding: 7px 16px;
+  border: 1px solid rgb(255 255 255 / 0.32);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.14);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+#app .hero-eyebrow .pi {
+  color: var(--amber-light);
+}
+
+#app .hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+#app :is(.hero-cta, .carousel-cta) {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-block-size: 52px;
+  padding: 0 26px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--amber-light), var(--amber));
+  color: var(--earth-900);
+  font: inherit;
+  font-size: 1.05rem;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 16px 30px -14px rgb(242 160 61 / 0.95);
+  transition:
+    box-shadow 160ms ease-out,
+    scale 160ms ease-out,
+    filter 160ms ease-out;
+}
+
+#app :is(.hero-cta, .carousel-cta):hover {
+  filter: brightness(1.06);
+  box-shadow: 0 20px 36px -14px rgb(242 160 61 / 1);
+}
+
+#app :is(.hero-cta, .carousel-cta):active {
+  scale: 0.97;
+}
+
+#app :is(.hero-cta, .carousel-cta) .pi {
+  font-size: 0.9rem;
+  transition: translate 200ms ease-out;
+}
+
+#app .hero-cta--ghost {
+  border: 1.5px solid rgb(255 255 255 / 0.55);
+  background: rgb(255 255 255 / 0.12);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  box-shadow: none;
+}
+
+#app .hero-cta--ghost:hover {
+  background: rgb(255 255 255 / 0.22);
+  box-shadow: none;
+}
+
+#app :is(.home-header, .hero-section, .search-hero, .gallery-section) :is(a, button):focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+#app .hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 34px;
+  margin: 34px 0 0;
+  padding: 0;
+  list-style: none;
+  color: #f8ead7;
+  font-weight: 600;
+}
+
+#app .hero-stats li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+#app .hero-stats strong {
+  color: #fff;
+  font-size: 2rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+/* ---------- Buscar: la barra es la protagonista, montada sobre la cordillera ---------- */
+
+#app .product-grid-container .search-section {
+  gap: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+}
+
+#app .search-hero {
+  margin: 0;
+  padding-bottom: clamp(120px, 15vw, 180px);
+}
+
+#app .product-grid-container .smart-search {
+  position: relative;
+  z-index: 2;
+  margin: clamp(-96px, -9vw, -70px) clamp(12px, 3vw, 40px) 0;
+  padding: clamp(14px, 2.2vw, 22px);
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  background: rgb(255 253 250 / 0.96);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow:
+    0 2px 4px rgb(60 30 5 / 0.08),
+    0 30px 60px -28px rgb(60 30 5 / 0.6);
+}
+
+#app .product-grid-container .search-controls {
+  padding: 22px clamp(18px, 3.5vw, 50px) 6px;
+}
+
+/* ---------- Carrusel de destacadas ---------- */
+
+#app .gallery-section .carousel-item {
+  height: clamp(300px, 46vw, 500px);
+}
+
+#app .gallery-section .carousel-caption {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  /* el texto deja libre el espacio de las flechas laterales */
+  padding: 120px clamp(72px, 8vw, 96px) clamp(26px, 4vw, 44px);
+  background: linear-gradient(transparent, rgb(20 11 3 / 0.55) 40%, rgb(20 11 3 / 0.92));
+}
+
+#app .gallery-section .carousel-caption h3 {
+  max-width: 22ch;
+  font-size: clamp(1.6rem, 3.6vw, 2.7rem);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+#app .gallery-section .carousel-caption p {
+  max-width: 52ch;
+  margin: 0;
+  color: #f4e6d2;
+  font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+  line-height: 1.5;
+}
+
+#app .carousel-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 13px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--amber-light), var(--amber));
+  color: var(--earth-900);
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+#app .carousel-cta {
+  min-block-size: 46px;
+  margin-top: 6px;
+  padding: 0 22px;
+  font-size: 1rem;
+}
+
+#app .gallery-section .p-carousel-indicators {
+  right: clamp(72px, 8vw, 96px);
+  bottom: clamp(26px, 4vw, 44px);
+}
+
+/* ---------- Títulos de sección ---------- */
+
+#app .tab-content h2,
+#app .product-detail-container .section-title,
+#app .content-header .section-title {
+  color: var(--earth-900);
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  font-weight: 900;
+  letter-spacing: -0.025em;
+}
+
+/* ---------- Tarjeta de actividad: precio y favorito sobre la foto ---------- */
+
+#app .activity-card {
+  position: relative;
+  border: none;
+  border-radius: 26px;
+  box-shadow:
+    0 1px 2px rgb(60 30 5 / 0.08),
+    0 18px 36px -20px rgb(60 30 5 / 0.45);
+}
+
+#app .activity-card:hover {
+  box-shadow:
+    0 0 0 2px var(--amber),
+    0 30px 50px -22px rgb(60 30 5 / 0.6);
+}
+
+#app .activity-card .p-card-header {
+  position: relative;
+  aspect-ratio: 4 / 3;
+}
+
+/* sombra inferior para que la foto tenga profundidad */
+#app .activity-card .p-card-header::after {
+  content: '';
+  position: absolute;
+  inset: 45% 0 0;
+  background: linear-gradient(transparent, rgb(20 11 3 / 0.5));
+  pointer-events: none;
+}
+
+#app .activity-card .card-meta .meta-item:nth-child(2) {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 2;
+  padding: 7px 14px;
+  background: linear-gradient(135deg, var(--amber-light), var(--amber));
+  color: var(--earth-900);
+  font-size: 1rem;
+  font-weight: 900;
+  box-shadow: 0 8px 18px -8px rgb(20 11 3 / 0.7);
+}
+
+#app .activity-card .card-meta .meta-item:nth-child(2) .pi {
+  display: none;
+}
+
+#app .activity-card .card-meta .favorite-button {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  margin: 0;
+  inline-size: 44px;
+  block-size: 44px;
+  border: none;
+  background: rgb(255 255 255 / 0.94);
+  box-shadow: 0 8px 18px -8px rgb(20 11 3 / 0.7);
+}
+
+#app .activity-card .p-card-body {
+  padding: 20px 22px 22px;
+}
+
+#app .activity-card .p-card-title {
+  font-size: 1.3rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+/* invitación a entrar, al pie de la tarjeta */
+#app .activity-card .p-card-content::after {
+  content: 'Ver aventura  →';
+  display: block;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  color: var(--primary-color);
+  font-weight: 800;
+  white-space: pre;
+  transition: letter-spacing 200ms ease-out;
+}
+
+#app .activity-card:hover .p-card-content::after {
+  color: var(--earth-900);
+}
+
+/* ---------- Buscar: tarjetas con precio y datos ---------- */
+
+#app .product-grid-container .product-card {
+  border: none;
+  border-radius: 24px;
+  box-shadow:
+    0 1px 2px rgb(60 30 5 / 0.08),
+    0 18px 36px -20px rgb(60 30 5 / 0.45);
+}
+
+#app .product-grid-container .card-content {
+  align-items: stretch;
+  padding: 10px 10px 18px;
+}
+
+#app .product-grid-container .card-content img {
+  aspect-ratio: 4 / 3;
+  border-radius: 16px;
+}
+
+#app .product-grid-container .product-price {
+  position: absolute;
+  top: 22px;
+  left: 22px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--amber-light), var(--amber));
+  color: var(--earth-900);
+  font-weight: 900;
+  box-shadow: 0 8px 18px -8px rgb(20 11 3 / 0.7);
+}
+
+#app .product-grid-container .product-title {
+  padding-inline: 8px;
+  font-size: 1.15rem;
+  font-weight: 900;
+  letter-spacing: -0.015em;
+  text-align: left;
+}
+
+#app .product-grid-container .product-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+  padding-inline: 8px;
+}
+
+#app .product-grid-container .product-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--brand-soft);
+  color: var(--brand-strong);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+#app .product-grid-container .hover-overlay {
+  border-radius: 24px;
+  background: linear-gradient(180deg, rgb(107 69 38 / 0.6), rgb(36 20 7 / 0.92));
+}
+
+#app .product-grid-container .detail-btn {
+  background: linear-gradient(135deg, var(--amber-light), var(--amber));
+  color: var(--earth-900);
+}
+
+/* ---------- Otras tarjetas ---------- */
+
+#app :is(.favorite-card, .publication-card, .entrepreneur-card) {
+  border: none;
+  border-radius: 26px;
+  box-shadow:
+    0 1px 2px rgb(60 30 5 / 0.08),
+    0 18px 36px -20px rgb(60 30 5 / 0.45);
+}
+
+#app :is(.favorite-card, .publication-card, .entrepreneur-card):hover {
+  box-shadow:
+    0 0 0 2px var(--amber),
+    0 30px 50px -22px rgb(60 30 5 / 0.6);
+}
+
+#app :is(.publication-card .price-badge, .favorite-card .card-price-tag) {
+  background: linear-gradient(135deg, var(--amber-light), var(--amber));
+  color: var(--earth-900);
+  font-weight: 900;
+  box-shadow: 0 8px 18px -8px rgb(20 11 3 / 0.7);
+}
+
+#app .home-container .action-button {
+  min-block-size: 50px;
+  padding-inline: 26px;
+  background: linear-gradient(135deg, var(--amber-light), var(--amber));
+  color: var(--earth-900);
+  box-shadow: 0 16px 30px -14px rgb(242 160 61 / 0.95);
+}
+
+#app .content {
+  border: none;
+  background: rgb(255 253 250 / 0.9);
+  box-shadow:
+    0 1px 2px rgb(60 30 5 / 0.08),
+    0 24px 50px -30px rgb(60 30 5 / 0.5);
+}
+
+/* ---------- Acceso: el mismo atardecer a pantalla completa ---------- */
+
+#app .main-content.no-header {
+  background:
+    var(--mountains) bottom / 100% clamp(150px, 26vh, 300px) no-repeat,
+    radial-gradient(circle at 78% 30%, #ffe6ba 0 4%, rgb(255 200 124 / 0.75) 5%, rgb(255 170 90 / 0.28) 14%, transparent 32%),
+    repeating-radial-gradient(ellipse 70% 90% at 10% 115%, transparent 0 30px, rgb(255 255 255 / 0.05) 30px 31.5px),
+    linear-gradient(165deg, var(--earth-800) 0%, var(--earth-600) 38%, var(--clay) 72%, #e79a4a 100%);
+}
+
+#app .main-content.no-header > .container {
+  border-color: rgb(255 255 255 / 0.6);
+  background: rgb(255 253 250 / 0.95);
+  box-shadow:
+    0 2px 4px rgb(20 11 3 / 0.2),
+    0 50px 90px -30px rgb(20 11 3 / 0.75);
+}
+
+/* ---------- Movimiento ---------- */
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    translate: 0 26px;
+  }
+}
+
+@keyframes hero-parallax {
+  to {
+    translate: 0 44px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* el texto de la portada entra escalonado al cargar */
+  #app :is(.home-header, .favorites-header, .hero-section, .search-hero) > * {
+    animation: hero-rise 0.7s var(--ease) backwards;
+    animation-delay: 90ms;
+  }
+
+  #app :is(.hero-cta, .carousel-cta):hover .pi-arrow-right {
+    translate: 5px 0;
+  }
+
+  #app .activity-card:hover .p-card-content::after {
+    letter-spacing: 0.02em;
+  }
+
+  #app :is(.activity-card, .favorite-card, .publication-card, .entrepreneur-card, .product-card):hover {
+    translate: 0 -8px;
+  }
+
+  @supports (animation-delay: calc(sibling-index() * 0.1s)) {
+    #app :is(.home-header, .favorites-header, .hero-section, .search-hero) > * {
+      animation-delay: calc(sibling-index() * 90ms);
+    }
+  }
+
+  /* navegadores sin sibling-index(): el mismo escalonado con nth-child */
+  @supports not (animation-delay: calc(sibling-index() * 0.1s)) {
+    #app :is(.home-header, .favorites-header, .hero-section, .search-hero) > :nth-child(2) { animation-delay: 180ms; }
+    #app :is(.home-header, .favorites-header, .hero-section, .search-hero) > :nth-child(3) { animation-delay: 270ms; }
+    #app :is(.home-header, .favorites-header, .hero-section, .search-hero) > :nth-child(4) { animation-delay: 360ms; }
+    #app :is(.home-header, .favorites-header, .hero-section, .search-hero) > :nth-child(5) { animation-delay: 450ms; }
+  }
+
+  /* al bajar, la cordillera se queda un poco atrás: da sensación de profundidad */
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    #app :is(.home-header, .favorites-header, .hero-section, .search-hero)::after {
+      animation: hero-parallax linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+  }
+}
+
+/* ---------- Celular ---------- */
+
+@media (max-width: 768px) {
+  /* en pantallas angostas el texto ocupa todo el ancho: el velo oscuro cubre toda la portada */
+  #app :is(.home-header, .favorites-header, .hero-section, .search-hero) {
+    border-radius: 26px;
+    background:
+      radial-gradient(circle at 86% 14%, #ffe6ba 0 5%, rgb(255 200 124 / 0.7) 6.5%, rgb(255 170 90 / 0.25) 18%, transparent 38%),
+      linear-gradient(180deg, rgb(33 19 8 / 0.72), rgb(33 19 8 / 0.5)),
+      linear-gradient(165deg, var(--earth-800) 0%, var(--earth-600) 40%, var(--clay) 100%);
+  }
+
+  #app .hero-stats strong {
+    font-size: 1.6rem;
+  }
+
+  /* en celular las flechas suben para dejarle todo el ancho al texto de la destacada */
+  #app .gallery-section :is(.p-carousel-prev, .p-carousel-next) {
+    top: 26%;
+  }
+
+  #app .gallery-section .carousel-caption {
+    padding-inline: 20px;
+  }
+
+  #app .gallery-section .p-carousel-indicators {
+    right: 20px;
+  }
+}
+
+/* =====================================================================================
+ * Detalle de actividad, reorganizado
+ *
+ *   [ foto panorámica con el título encima                      ]
+ *   [ descripción                        ] [ tarjeta de datos:   ]
+ *   [ información importante             ] [ precio, duración,   ]
+ *                                          [ cupos (fija al bajar)]
+ *
+ * El HTML no cambia: el contenedor pasa a ser una grilla y la columna de información
+ * "se disuelve" (display: contents) para poder ubicar cada pieza en su zona.
+ * ===================================================================================== */
+
+#app .product-detail-container {
+  padding-top: 18px;
+}
+
+#app .product-detail-container .product-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(290px, 1fr);
+  grid-template-areas:
+    'hero hero'
+    'desc meta'
+    'info meta';
+  gap: 26px 34px;
+  align-items: start;
+  padding: 0;
+  margin-bottom: 46px;
+}
+
+#app .product-detail-container .product-info {
+  display: contents;
+}
+
+/* foto panorámica */
+#app .product-detail-container .product-image {
+  position: relative;
+  top: auto;
+  grid-area: hero;
+  align-self: stretch;
+  height: clamp(260px, 40vw, 470px);
+  border-radius: 34px;
+  box-shadow:
+    0 2px 4px rgb(60 30 5 / 0.12),
+    0 34px 64px -32px rgb(60 30 5 / 0.75);
+}
+
+/* velo inferior para que el título se lea sobre cualquier foto */
+#app .product-detail-container .product-image::after {
+  content: '';
+  position: absolute;
+  inset: 35% 0 0;
+  background: linear-gradient(transparent, rgb(20 11 3 / 0.6) 55%, rgb(20 11 3 / 0.9));
+  pointer-events: none;
+}
+
+/* el título comparte la zona de la foto y se apoya en su borde inferior */
+#app .product-detail-container .product-title {
+  grid-area: hero;
+  align-self: end;
+  z-index: 2;
+  max-width: 22ch;
+  margin: 0;
+  padding: 0 clamp(20px, 4vw, 46px) clamp(22px, 3.2vw, 40px);
+  color: #fff;
+  font-size: clamp(1.9rem, 4.6vw, 3.4rem);
+  font-weight: 900;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  text-shadow: 0 3px 24px rgb(20 10 2 / 0.55);
+  text-wrap: balance;
+  pointer-events: none;
+}
+
+#app .product-detail-container .product-title::after {
+  display: none;
+}
+
+/* tarjeta de datos: lo que la persona necesita para decidir, siempre a la vista */
+#app .product-detail-container .activity-meta {
+  grid-area: meta;
+  position: sticky;
+  top: 86px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  margin: 0;
+  padding: 20px;
+  border: none;
+  border-radius: 28px;
+  background: rgb(255 253 250 / 0.96);
+  box-shadow:
+    0 1px 2px rgb(60 30 5 / 0.08),
+    0 26px 50px -26px rgb(60 30 5 / 0.55);
+}
+
+#app .product-detail-container .activity-meta .meta-item {
+  justify-content: flex-start;
+  gap: 4px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: var(--brand-soft);
+  color: var(--earth-900);
+  font-size: 1.08rem;
+  font-weight: 800;
+}
+
+#app .product-detail-container .activity-meta .meta-item:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+#app .product-detail-container .activity-meta .meta-item i {
+  font-size: 1.25rem;
+  color: var(--primary-color);
+}
+
+#app .product-detail-container .activity-meta .meta-item.price {
+  order: -1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 18px 20px;
+  background: linear-gradient(135deg, var(--amber-light), var(--amber));
+  color: var(--earth-900);
+  font-size: 2.2rem;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  box-shadow: 0 16px 30px -18px rgb(242 160 61 / 0.95);
+}
+
+#app .product-detail-container .activity-meta .meta-item.price::before {
+  content: 'Precio';
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+/* descripción */
+#app .product-detail-container .product-description {
+  grid-area: desc;
+  margin: 0;
+  padding: 24px 28px;
+  border-left: none;
+  border-radius: 26px;
+  background: rgb(255 253 250 / 0.9);
+  color: var(--ink);
+  font-size: 1.15rem;
+  line-height: 1.75;
+  box-shadow:
+    0 1px 2px rgb(60 30 5 / 0.06),
+    0 20px 40px -28px rgb(60 30 5 / 0.45);
+}
+
+/* consejos en dos columnas, en vez de una lista larga */
+#app .product-detail-container .additional-info {
+  grid-area: info;
+  margin: 0;
+  border-radius: 26px;
+  box-shadow:
+    0 1px 2px rgb(60 30 5 / 0.06),
+    0 20px 40px -28px rgb(60 30 5 / 0.45);
+}
+
+#app .product-detail-container .additional-info:hover {
+  transform: none;
+}
+
+#app .product-detail-container .info-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 10px;
+  padding: 6px;
+}
+
+#app .product-detail-container .info-list li {
+  padding: 14px 16px;
+  border: none;
+  border-radius: 16px;
+  background: var(--brand-soft);
+  color: var(--ink);
+  line-height: 1.45;
+}
+
+/* reseñas */
+#app .product-detail-container .reviews-section {
+  margin-top: 0;
+  padding-top: 34px;
+}
+
+@media (max-width: 991px) {
+  #app .product-detail-container .product-detail {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'hero'
+      'meta'
+      'desc'
+      'info';
+    gap: 18px;
+  }
+
+  #app .product-detail-container .product-image {
+    border-radius: 26px;
+  }
+
+  /* en pantallas angostas la tarjeta de datos va en fila y deja de ser fija */
+  #app .product-detail-container .activity-meta {
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  #app .product-detail-container .activity-meta .meta-item {
+    flex: 1 1 140px;
+  }
+
+  #app .product-detail-container .activity-meta .meta-item.price {
+    flex: 1 1 100%;
+  }
+}
+
+/* El contenedor general usaba overflow-x: hidden, que lo convierte en caja de scroll y anula
+   todo lo "sticky" que hay dentro. "clip" recorta igual sin ese efecto secundario. */
+@supports (overflow: clip) {
+  #app .app-container {
+    overflow-x: clip;
+  }
+}
