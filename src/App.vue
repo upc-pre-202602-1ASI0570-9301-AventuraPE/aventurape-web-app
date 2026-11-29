@@ -1,5 +1,6 @@
 <script setup>
 import HeaderNav from './shared/components/HeaderNav.vue';
+import ChatAssistant from './shared/components/ChatAssistant.vue';
 import { ref, computed, onMounted } from 'vue';
 import { useAuthenticationStore } from '@/domains/IAM/services/authentication.store.js';
 
@@ -15,6 +16,7 @@ const isAuthenticated = computed(() => {
     <main class="main-content" :class="{ 'no-header': !isAuthenticated }">
       <router-view />
     </main>
+    <ChatAssistant v-if="isAuthenticated" />
   </div>
 </template>
 
