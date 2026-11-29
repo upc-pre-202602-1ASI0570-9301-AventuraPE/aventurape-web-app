@@ -2,14 +2,14 @@ import http from "@/shared/services/http-common.js";
 
 export class AuthenticationService {
     signIn(signInRequest) {
-        return http.post(`/authentication/sign-in?recaptchaToken=${signInRequest.recaptchaToken || ''}`, {
+        return http.post('/authentication/sign-in', {
             username: signInRequest.username,
             password: signInRequest.password,
         });
     }
 
     signUp(signUpRequest) {
-        return http.post(`/authentication/sign-up?recaptchaToken=${signUpRequest.recaptchaToken || ''}`, {
+        return http.post('/authentication/sign-up', {
             username: signUpRequest.username,
             password: signUpRequest.password,
             email: signUpRequest.email,
@@ -18,7 +18,7 @@ export class AuthenticationService {
     }
 
     signInAdmin(signInRequest) {
-        return http.post(`/authentication/sign-in?recaptchaToken=${signInRequest.recaptchaToken || ''}`, {
+        return http.post('/authentication/sign-in', {
             username: signInRequest.username,
             password: signInRequest.password,
         });
