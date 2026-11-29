@@ -5,6 +5,7 @@ import MakeComment from '@/domains/postManagement/adventurer/components/make-com
 import CommentsList from '@/domains/postManagement/adventurer/components/comments-list.component.vue';
 import { ActivityApiService } from '@/domains/postManagement/shared/services/activity-api.service.js';
 import { CommentEntity } from '@/domains/postManagement/shared/models/comment.entity.js';
+import AiReviewSummary from '@/domains/assistant/components/ai-review-summary.component.vue';
 
 export default {
   name: 'DetailActivity',
@@ -12,7 +13,8 @@ export default {
     MakeComment,
     CommentsList,
     Panel,
-    TabMenu
+    TabMenu,
+    AiReviewSummary
   },
   data() {
     return {
@@ -41,6 +43,8 @@ export default {
         reviews: []
       },
       loading: true,
+      // sube cuando el usuario publica una reseña, para refrescar el resumen con IA
+      reviewsVersion: 0,
       activityApiService: new ActivityApiService()
     };
   },
@@ -173,6 +177,7 @@ export default {
 
         // Cambiar a la pestaña de comentarios
         this.activeTabIndex = 0;
+        this.reviewsVersion++;
 
       } catch (error) {
         console.error('Error al publicar comentario:', error);
@@ -258,6 +263,9 @@ export default {
         <h3 class="section-title">
           Comentarios
         </h3>
+
+        <!-- Resumen de reseñas con IA -->
+        <AiReviewSummary :publication-id="activity.id" :refresh-key="reviewsVersion" />
 
         <TabMenu :model="reviewTabs" v-model:activeIndex="activeTabIndex" class="review-tabs" />
 

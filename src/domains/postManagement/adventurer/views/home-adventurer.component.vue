@@ -4,6 +4,7 @@ import ActivityCard from '../components/activity-card.component.vue';
 import EntrepreneurCard from '../components/entrepreneur-card.component.vue';
 import Carousel from 'primevue/carousel';
 import TabMenu from 'primevue/tabmenu';
+import AiRecommendations from '@/domains/assistant/components/ai-recommendations.component.vue';
 
 export default {
   name: "HomeAdventurer",
@@ -11,7 +12,8 @@ export default {
     ActivityCard,
     EntrepreneurCard,
     Carousel,
-    TabMenu
+    TabMenu,
+    AiRecommendations
   },
   data() {
     return {
@@ -147,6 +149,10 @@ export default {
       </Carousel>
 
     </div>
+
+    <!-- Recomendaciones personalizadas con IA -->
+    <AiRecommendations />
+
     <!-- Navegación por pestañas -->
     <div class="navigation-tabs">
       <TabMenu :model="tabs" v-model:activeIndex="activeTab"/>
