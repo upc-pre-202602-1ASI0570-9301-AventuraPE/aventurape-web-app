@@ -1,6 +1,6 @@
 <script>
-import {useAuthenticationStore} from "../services/authentication.store.js";
-import {SignInRequest} from "../model/sign-in.request.js";
+import { useAuthenticationStore } from "../services/authentication.store.js";
+import { SignInRequest } from "../model/sign-in.request.js";
 
 export default {
   name: "sign-in",
@@ -8,16 +8,25 @@ export default {
     return {
       username: "",
       password: "",
-      submitted: false
+      submitted: false,
+      recaptchaVerified: true,
+      recaptchaToken: ""
     };
   },
   methods: {
     onSignIn() {
       this.submitted = true;
-      if (this.username && this.password) {
+      if (this.username && this.password && this.recaptchaVerified) {
         let authenticationStore = useAuthenticationStore();
-        let signInRequest = new SignInRequest(this.username, this.password);
+        let signInRequest = new SignInRequest(this.username, this.password, this.recaptchaToken);
         authenticationStore.signIn(signInRequest, this.$router, this.$toast);
+      } else if (!this.recaptchaVerified) {
+        this.$toast.add({
+          severity: "error",
+          summary: "Error",
+          detail: "Por favor, verifique que no es un robot",
+          life: 3000,
+        });
       }
     }
   }
@@ -82,7 +91,14 @@ export default {
   max-width: 150px;
   margin-bottom: 1rem;
 }
-
+.recaptcha-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin: 1.5rem 0;
+  flex-direction: column;
+  align-items: center;
+}
 .title {
   color: #765532;
   font-size: 1.8rem;
@@ -133,7 +149,13 @@ export default {
   text-align: center;
   margin: 1.5rem 0;
 }
-
+.recaptcha-container {
+  display: flex;
+  justify-content: center;
+  margin: 1.5rem 0;
+  flex-direction: column;
+  align-items: center;
+}
 .text-registro {
   color: #666;
 }

@@ -1,11 +1,18 @@
 import { createRouter, createWebHistory } from 'vue-router';
 import { AuthenticationService } from '@/domains/IAM/services/authentication.service.js';
 import Cookies from 'js-cookie';
-
+import adventurerRoutes from './adventurerRoutes.js';
+import HomeAdventurer from '@/domains/postManagement/adventurer/views/home-adventurer.component.vue';
+import entrepreneurRoutes from "@/router/entrepreneurRoutes.js";
+import HomeAdmin from "@/domains/ADMIN/views/homeAdmin.vue";
+import signInAdminComponent from "@/domains/IAM/pages/sign-in-admin.component.vue";
+import singUpAdminComponent from "@/domains/IAM/pages/sing-up-admin.component.vue";
+import adminRoutes from "@/router/adminRoutes.js";
 const routes = [
   {
     path: '/',
     name: 'home',
+    component: HomeAdventurer,
     meta: { requiresAuth: true }
   },
   {
@@ -28,7 +35,7 @@ const routes = [
   {
     path: '/adventurous-home',
     name: 'adventurous-home',
-    component: () => import('@/domains/postManagement/adventurer/views/homeAdventurer.vue'),
+    component: HomeAdventurer,
     meta: { requiresAuth: true, requiredRoles: ['ROLE_ADVENTUROUS'] }
   },
   {
@@ -36,8 +43,31 @@ const routes = [
     name: 'entrepreneur-home',
     component: () => import('@/domains/postManagement/entrepreneur/views/homeEntrepreneur.vue'),
     meta: { requiresAuth: true, requiredRoles: ['ROLE_ENTREPRENEUR'] }
-  }
+  },
+    /////// ADMIN /////
+  {
+    path: '/admin-home',
+    name: 'admin-home',
+    component: HomeAdmin,
+    meta: { requiresAuth: true, requiredRoles: ['ROLE_ADMIN'] }
+  },
+  {
+    path: '/sign-in-admin',
+    name: 'sign-in-admin',
+    component: signInAdminComponent,
+    meta: { requiresAuth: false }
+  },
+  {
+    path: '/sign-up-admin',
+    name: 'sign-up-admin',
+    component: singUpAdminComponent,
+    meta: { requiresAuth: false }
+  },
+  ...adventurerRoutes,
+  ...entrepreneurRoutes,
+  ...adminRoutes,
 ];
+
 
 const router = createRouter({
   history: createWebHistory(),
@@ -68,6 +98,8 @@ router.beforeEach(async (to, from, next) => {
         return next({ name: 'entrepreneur-home' });
       } else if (roles.includes('ROLE_ADVENTUROUS')) {
         return next({ name: 'adventurous-home' });
+      } else if (roles.includes('ROLE_ADMIN')){
+        return next({ name: 'admin-home' });
       }
     } catch (error) {
       console.error('Error fetching roles:', error);
