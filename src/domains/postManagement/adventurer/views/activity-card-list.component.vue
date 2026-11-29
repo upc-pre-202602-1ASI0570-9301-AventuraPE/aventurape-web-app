@@ -46,6 +46,9 @@
           </button>
         </div>
       </div>
+
+      <!-- Búsqueda en lenguaje natural con IA -->
+      <AiSmartSearch />
     </div>
 
     <transition name="fade-slow" mode="out-in">
@@ -85,9 +88,13 @@
 
 <script>
 import { ActivityApiService } from '@/domains/postManagement/shared/services/activity-api.service.js';
+import AiSmartSearch from '@/domains/assistant/components/ai-smart-search.component.vue';
 
 export default {
   name: "ActivityCardList",
+  components: {
+    AiSmartSearch
+  },
   directives: {
     focus: {
       inserted: function (el) {

@@ -1,6 +1,11 @@
 <script>
+import AiDescriptionHelper from '@/domains/assistant/components/ai-description-helper.component.vue';
+
 export default {
   name: "ActivityFormModal",
+  components: {
+    AiDescriptionHelper
+  },
   props: {
     show: {
       type: Boolean,
@@ -123,7 +128,9 @@ export default {
 
           <div class="form-group">
             <label for="description">Descripción</label>
-            <textarea id="description" v-model="publication.description" required placeholder="Describe tu actividad..."></textarea>
+            <textarea id="description" v-model="publication.description" required maxlength="600" placeholder="Describe tu actividad..."></textarea>
+            <!-- Redactor de descripciones con IA -->
+            <AiDescriptionHelper :publication="publication" @use="publication.description = $event" />
           </div>
 
           <div class="form-row">
