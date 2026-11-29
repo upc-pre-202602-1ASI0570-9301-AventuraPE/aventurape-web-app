@@ -87,6 +87,60 @@ describe('Regresión: Buscar actividades', () => {
     wrapper.unmount();
   });
 
+  it('hay una sola barra de búsqueda: la misma filtra por nombre y busca con IA', async () => {
+    const wrapper = mountList();
+    await flushPromises();
+
+    expect(wrapper.findAll('input')).toHaveLength(1);
+    expect(wrapper.find('.search-input').attributes('data-test')).toBe('ai-search-input');
+    wrapper.unmount();
+  });
+
+  it('al cambiar el texto se cierran los resultados de IA y vuelve el filtro por nombre', async () => {
+    const wrapper = mountList();
+    await flushPromises();
+    await wrapper.find('.search-input').setValue('quiero volar');
+    await wrapper.find('[data-test="ai-smart-search"] form').trigger('submit');
+    await flushPromises();
+    expect(wrapper.find('[data-test="ai-results"]').exists()).toBe(true);
+
+    await wrapper.find('.search-input').setValue('kayak');
+    await flushPromises();
+
+    expect(wrapper.find('[data-test="ai-results"]').exists()).toBe(false);
+    expect(wrapper.findAll('.product-card')).toHaveLength(1);
+    expect(wrapper.find('.items-count').text()).toBe('1 de 2 Actividades');
+    wrapper.unmount();
+  });
+
+  it('sin coincidencias por nombre ofrece buscar con IA con ese mismo texto', async () => {
+    const wrapper = mountList();
+    await flushPromises();
+    await wrapper.find('.search-input').setValue('algo para volar en pareja');
+    expect(wrapper.find('.no-results').exists()).toBe(true);
+
+    await wrapper.find('.ask-ai-btn').trigger('click');
+    await flushPromises();
+
+    expect(http.post).toHaveBeenCalledWith('/assistant/search', { query: 'algo para volar en pareja' });
+    expect(wrapper.findAll('[data-test="ai-suggestion"]')).toHaveLength(1);
+    expect(wrapper.findAll('.product-card')).toHaveLength(2);
+    wrapper.unmount();
+  });
+
+  it('el botón de limpiar de la barra borra el texto y restaura la lista', async () => {
+    const wrapper = mountList();
+    await flushPromises();
+    await wrapper.find('.search-input').setValue('parapente');
+    expect(wrapper.findAll('.product-card')).toHaveLength(1);
+
+    await wrapper.find('[data-test="ai-search-clear"]').trigger('click');
+
+    expect(wrapper.find('.search-input').element.value).toBe('');
+    expect(wrapper.findAll('.product-card')).toHaveLength(2);
+    wrapper.unmount();
+  });
+
   it('si la búsqueda con IA falla, la lista normal sigue funcionando', async () => {
     http.post.mockRejectedValue(httpError(502));
     const wrapper = mountList();

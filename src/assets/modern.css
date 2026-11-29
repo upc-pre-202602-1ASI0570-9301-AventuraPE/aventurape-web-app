@@ -1,0 +1,916 @@
+/*
+ * Capa de modernización de AventuraPE.
+ *
+ * Refresca el aspecto de las pantallas existentes sin tocar su lógica ni su HTML: una sola
+ * tipografía, cabecera translúcida, tarjetas con más aire, botones y campos consistentes.
+ *
+ * Cómo funciona: las reglas empiezan con "#app" para ganarle a los estilos "scoped" de cada
+ * pantalla. Si alguien rediseña una pantalla en su propio archivo, basta borrar aquí el bloque
+ * de esa pantalla para que su diseño mande.
+ *
+ * La identidad de la IA (violeta/turquesa) vive aparte, en domains/assistant/styles/ai-theme.css.
+ */
+
+/* ---------- 1. Tokens y base ---------- */
+
+:root {
+  --font-ui: 'Nunito', 'Helvetica Neue', Arial, sans-serif;
+  --ink: #2b2118;
+  --ink-soft: #62574b;
+  --line: #ebe3d8;
+  --brand-strong: #5f4426;
+  --brand-soft: #f3ebe1;
+  --danger: #c93a3a;
+  --r-lg: 22px;
+  --r-md: 14px;
+  --shadow-1: 0 1px 2px rgb(60 40 20 / 0.06), 0 10px 26px -14px rgb(60 40 20 / 0.28);
+  --shadow-2: 0 2px 4px rgb(60 40 20 / 0.06), 0 24px 44px -20px rgb(60 40 20 / 0.42);
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+body {
+  font-family: var(--font-ui);
+  color: var(--ink);
+  background:
+    radial-gradient(1200px 500px at 85% -10%, rgb(168 134 98 / 0.14), transparent 60%),
+    radial-gradient(900px 480px at -10% 10%, rgb(118 85 50 / 0.08), transparent 60%),
+    #f8f5f0;
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* las pantallas que fijaban otra tipografía pasan a la misma del resto */
+#app :where(.product-grid-container, .product-detail-container, .profile-container, .adventurer-profile),
+#app :where(button, input, select, textarea) {
+  font-family: var(--font-ui);
+}
+
+/* ---------- 2. Cabecera ---------- */
+
+#app .header-nav {
+  background: rgb(255 253 250 / 0.82);
+  -webkit-backdrop-filter: blur(14px) saturate(1.5);
+  backdrop-filter: blur(14px) saturate(1.5);
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 6px 24px -18px rgb(60 40 20 / 0.5);
+}
+
+#app .header-nav .nav-container {
+  gap: 18px;
+  justify-content: flex-start;
+}
+
+#app .header-nav .nav-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  padding: 4px 8px 4px 4px;
+  border-radius: 12px;
+  color: var(--primary-color);
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+#app .header-nav .nav-brand img {
+  width: auto;
+  height: 30px;
+}
+
+#app .header-nav .nav-brand span {
+  margin: 0;
+}
+
+#app .header-nav .nav-items {
+  gap: 4px;
+}
+
+#app .header-nav .nav-item a {
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  color: var(--ink-soft);
+  font-weight: 700;
+  transition:
+    background-color 150ms ease-out,
+    color 150ms ease-out;
+}
+
+#app .header-nav .nav-item a span {
+  margin: 0;
+}
+
+#app .header-nav .nav-item a:hover {
+  background: var(--brand-soft);
+  color: var(--primary-color);
+}
+
+/* página actual */
+#app .header-nav .nav-item a.router-link-exact-active {
+  background: var(--primary-color);
+  color: #fff;
+  box-shadow: 0 6px 14px -8px rgb(118 85 50 / 0.9);
+}
+
+#app .header-nav .nav-item.sign-out a {
+  color: var(--danger);
+}
+
+#app .header-nav .nav-item.sign-out a:hover {
+  background: #fdecec;
+  color: #a12a2a;
+}
+
+#app .header-nav .mobile-menu-toggle {
+  place-items: center;
+  inline-size: 42px;
+  block-size: 42px;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--primary-color);
+  font-size: 1.3rem;
+}
+
+#app .header-nav .mobile-menu-toggle:hover {
+  background: var(--brand-soft);
+}
+
+@media (max-width: 768px) {
+  #app .header-nav .mobile-menu-toggle {
+    display: grid;
+  }
+
+  #app .header-nav .nav-items {
+    gap: 6px;
+    padding: 14px;
+    background: #fffdfa;
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 18px 30px -18px rgb(60 40 20 / 0.45);
+  }
+
+  #app .header-nav .nav-items .nav-item {
+    padding: 0;
+  }
+
+  #app .header-nav .nav-items .nav-item a {
+    display: flex;
+    padding: 12px 14px;
+    margin: 0;
+  }
+}
+
+/* ---------- 3. Títulos de página ---------- */
+
+#app :where(.home-header, .favorites-header) h1,
+#app .hero-section .page-title {
+  font-size: clamp(2rem, 4.6vw, 3.1rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: var(--primary-color);
+}
+
+#app :where(.home-header, .favorites-header) p,
+#app .hero-section .subtitle {
+  color: var(--ink-soft);
+  font-size: clamp(1rem, 1.6vw, 1.15rem);
+}
+
+#app .tab-content h2,
+#app .content-header .section-title {
+  font-weight: 800;
+  letter-spacing: -0.015em;
+}
+
+/* ---------- 4. Home del aventurero: carrusel ---------- */
+
+#app .gallery-section {
+  border-radius: 26px;
+  box-shadow: var(--shadow-2);
+}
+
+/* la imagen ocupa todo el ancho; flechas e indicadores van encima */
+#app .gallery-section .p-carousel-content,
+#app .gallery-section .p-carousel-container {
+  position: relative;
+}
+
+#app .gallery-section :is(.p-carousel-prev, .p-carousel-next) {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  margin: 0;
+  translate: 0 -50%;
+  inline-size: 44px;
+  block-size: 44px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.88);
+  color: var(--primary-color);
+  box-shadow: 0 6px 16px -6px rgb(0 0 0 / 0.5);
+}
+
+#app .gallery-section .p-carousel-prev {
+  left: 16px;
+}
+
+#app .gallery-section .p-carousel-next {
+  right: 16px;
+}
+
+#app .gallery-section .p-carousel-indicators {
+  position: absolute;
+  right: 20px;
+  bottom: 14px;
+  z-index: 2;
+  padding: 0;
+  gap: 2px;
+}
+
+#app .gallery-section .carousel-item {
+  height: clamp(240px, 42vw, 440px);
+}
+
+#app .gallery-section .carousel-caption {
+  padding: 60px 28px 24px;
+  background: linear-gradient(transparent, rgb(20 12 4 / 0.82));
+}
+
+#app .gallery-section .carousel-caption h3 {
+  margin: 0;
+  font-size: clamp(1.3rem, 2.6vw, 1.9rem);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+/* ---------- 5. Tarjeta de actividad ---------- */
+
+#app .activity-card {
+  height: 100%;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: #fff;
+  box-shadow: var(--shadow-1);
+  overflow: hidden;
+  cursor: pointer;
+  transition:
+    translate 260ms var(--ease),
+    box-shadow 260ms ease-out;
+}
+
+#app .activity-card:hover {
+  box-shadow: var(--shadow-2);
+}
+
+#app .activity-card .p-card-header {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--brand-soft);
+}
+
+#app .activity-card .p-card-header img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: scale 600ms var(--ease);
+}
+
+#app .activity-card .p-card-body {
+  padding: 18px 20px 20px;
+}
+
+#app .activity-card .p-card-title {
+  margin-bottom: 10px;
+  color: var(--ink);
+  font-size: 1.2rem;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+#app .activity-card .card-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#app .activity-card .card-meta .meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: var(--brand-soft);
+  color: var(--brand-strong);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+#app .activity-card .card-meta .favorite-button {
+  justify-content: center;
+  margin-left: auto;
+  padding: 0;
+  inline-size: 40px;
+  block-size: 40px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--ink-soft);
+  transition:
+    background-color 150ms ease-out,
+    scale 150ms ease-out,
+    color 150ms ease-out;
+}
+
+#app .activity-card .card-meta .favorite-button:hover {
+  background: #fff0f0;
+  color: #e5484d;
+}
+
+#app .activity-card .card-meta .favorite-button:active {
+  scale: 0.9;
+}
+
+#app .activity-card .card-meta .favorite-button .pi {
+  font-size: 1.05rem;
+}
+
+#app .activity-card .favorite-active {
+  color: #e5484d;
+}
+
+#app .activity-card .p-card-content {
+  padding: 12px 0 0;
+}
+
+#app .activity-card .card-description {
+  display: -webkit-box;
+  margin: 0;
+  color: var(--ink-soft);
+  line-height: 1.5;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+#app .activities-grid {
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 26px;
+}
+
+/* ---------- 6. Tarjeta de emprendedor ---------- */
+
+#app .entrepreneur-card {
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: #fff;
+  box-shadow: var(--shadow-1);
+  transition:
+    translate 260ms var(--ease),
+    box-shadow 260ms ease-out;
+}
+
+#app .entrepreneur-card:hover {
+  box-shadow: var(--shadow-2);
+}
+
+#app .entrepreneur-card .entrepreneur-name {
+  color: var(--ink);
+  font-weight: 800;
+}
+
+/* ---------- 7. Buscar ---------- */
+
+#app .product-grid-container {
+  margin-top: 28px;
+}
+
+#app .product-grid-container .search-section {
+  gap: 16px;
+  padding: clamp(16px, 2.5vw, 24px);
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  box-shadow: var(--shadow-1);
+}
+
+#app .product-grid-container .search-controls {
+  padding: 0 6px;
+}
+
+#app .product-grid-container .items-count {
+  color: var(--ink-soft);
+  font-weight: 700;
+}
+
+#app .product-grid-container .view-btn {
+  inline-size: 40px;
+  block-size: 40px;
+  border-radius: 12px;
+  border-color: var(--line);
+}
+
+#app .product-grid-container .grid-container {
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 22px;
+}
+
+#app .product-grid.list-view .grid-container {
+  grid-template-columns: 1fr;
+}
+
+#app .product-grid-container .product-card {
+  border-color: var(--line);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-1);
+}
+
+#app .product-grid-container .product-card:hover {
+  box-shadow: var(--shadow-2);
+}
+
+#app .product-grid-container .card-content {
+  padding: 12px 12px 18px;
+}
+
+#app .product-grid-container .card-content img {
+  height: auto;
+  aspect-ratio: 16 / 11;
+  margin-bottom: 12px;
+  border-radius: 14px;
+}
+
+#app .product-grid-container .product-title {
+  margin-top: 4px;
+  color: var(--ink);
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+#app .product-grid-container .hover-overlay {
+  background: linear-gradient(180deg, rgb(95 68 38 / 0.72), rgb(43 33 24 / 0.9));
+}
+
+#app .product-grid-container .detail-btn {
+  padding: 11px 26px;
+  font-weight: 800;
+}
+
+#app .product-grid-container :is(.loading-message, .no-results) {
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-1);
+}
+
+#app .no-results .no-results-hint {
+  max-width: 34rem;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+#app .no-results .no-results-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+#app .no-results .reset-search-btn {
+  margin-top: 0;
+  min-block-size: 36px;
+  padding: 0 18px;
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+/* ---------- 8. Detalle de actividad ---------- */
+
+#app .product-detail-container .product-image {
+  border-radius: 26px;
+  box-shadow: var(--shadow-2);
+}
+
+#app .product-detail-container .product-title {
+  font-size: clamp(1.8rem, 3.4vw, 2.6rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+#app .product-detail-container .activity-meta {
+  border-color: var(--line);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-1);
+}
+
+#app .product-detail-container .meta-item {
+  font-weight: 700;
+}
+
+#app .product-detail-container .product-description {
+  padding: 14px 18px;
+  border-left-width: 4px;
+  border-radius: 0 var(--r-md) var(--r-md) 0;
+  background: rgb(255 255 255 / 0.75);
+  color: var(--ink-soft);
+}
+
+#app .product-detail-container .additional-info {
+  border-radius: var(--r-lg);
+}
+
+#app .product-detail-container .section-title {
+  font-weight: 800;
+  letter-spacing: -0.015em;
+}
+
+/* ---------- 9. Reseñas ---------- */
+
+#app .reviews-list .review-item {
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-1);
+}
+
+#app .reviews-list .user-name {
+  color: var(--ink);
+  font-weight: 800;
+}
+
+#app .reviews-list .review-content p {
+  color: var(--ink-soft);
+  line-height: 1.6;
+}
+
+#app .make-review {
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-1);
+}
+
+#app .make-review .styled-textarea {
+  border-radius: var(--r-md);
+}
+
+#app .make-review .submit-button {
+  border-radius: 999px;
+  font-weight: 800;
+}
+
+/* ---------- 10. Favoritos ---------- */
+
+#app .favorite-card {
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-1);
+  overflow: hidden;
+  transition:
+    translate 260ms var(--ease),
+    box-shadow 260ms ease-out;
+}
+
+#app .favorite-card:hover {
+  box-shadow: var(--shadow-2);
+}
+
+#app .favorite-card .p-card-title {
+  color: var(--ink);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+#app .favorite-card .card-description {
+  color: var(--ink-soft);
+}
+
+#app .favorite-card .card-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#app .favorite-card .card-actions .p-button {
+  min-block-size: 44px;
+  border-radius: 999px;
+  font-family: var(--font-ui);
+  font-weight: 800;
+}
+
+#app .favorite-card .card-actions .p-button-primary {
+  flex: 1;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 18px;
+  border: none;
+  background: var(--primary-color);
+}
+
+#app .favorite-card .card-actions .p-button-primary .p-button-label {
+  flex: 0 0 auto;
+}
+
+#app .favorite-card .card-actions .p-button-primary:hover {
+  background: var(--brand-strong);
+}
+
+#app .favorite-card .card-actions .p-button-danger {
+  flex: 0 0 44px;
+  inline-size: 44px;
+  padding: 0;
+  border: 1.5px solid #f1b9b9;
+  background: #fff;
+  color: var(--danger);
+}
+
+#app .favorite-card .card-actions .p-button-danger:hover {
+  border-color: var(--danger);
+  background: #fdecec;
+}
+
+/* ---------- 11. Home del emprendedor ---------- */
+
+#app .home-container .hero-section {
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  box-shadow: var(--shadow-1);
+}
+
+#app .home-container .action-button,
+#app .modal-container .btn-primary {
+  border-radius: 999px;
+  font-weight: 800;
+  transition:
+    background-color 150ms ease-out,
+    box-shadow 150ms ease-out,
+    scale 150ms ease-out;
+}
+
+#app .home-container .action-button:active,
+#app .modal-container :is(.btn-primary, .btn-secondary):active {
+  scale: 0.97;
+}
+
+#app .content {
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  box-shadow: var(--shadow-1);
+}
+
+#app .publication-card {
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-1);
+  overflow: hidden;
+  transition:
+    translate 260ms var(--ease),
+    box-shadow 260ms ease-out;
+}
+
+#app .publication-card:hover {
+  box-shadow: var(--shadow-2);
+}
+
+#app .publication-card .card-title {
+  color: var(--ink);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+#app .publication-card .description {
+  color: var(--ink-soft);
+}
+
+#app .publication-card .price-badge {
+  border-radius: 999px;
+  font-weight: 800;
+}
+
+#app .publication-card :is(.btn-edit, .btn-delete) {
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+/* formulario de actividad */
+#app .modal-backdrop {
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+#app .modal-container {
+  border-radius: 24px;
+  box-shadow: 0 30px 80px -20px rgb(30 20 10 / 0.6);
+}
+
+#app .modal-container .modal-title {
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+#app .modal-container .form-group :is(input, textarea) {
+  border-radius: var(--r-md);
+  border-color: #dcd2c5;
+}
+
+#app .modal-container .form-group :is(input, textarea):focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 5px rgb(118 85 50 / 0.12);
+}
+
+#app .modal-container .btn-secondary {
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+/* ---------- 12. Movimiento (solo si la persona no pidió reducirlo) ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  #app :is(.activity-card, .favorite-card, .publication-card, .entrepreneur-card):hover {
+    translate: 0 -6px;
+  }
+
+  #app .activity-card:hover .p-card-header img {
+    scale: 1.06;
+  }
+}
+
+/* ---------- 13. Acceso: inicio de sesión y registro ---------- */
+
+/* sin sesión no hay cabecera: la tarjeta se centra sobre un fondo cálido */
+#app .main-content.no-header {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 28px 16px;
+  background:
+    radial-gradient(520px 380px at 12% 18%, rgb(255 180 84 / 0.28), transparent 70%),
+    radial-gradient(560px 420px at 88% 82%, rgb(118 85 50 / 0.26), transparent 70%),
+    radial-gradient(420px 320px at 85% 10%, rgb(11 127 119 / 0.12), transparent 70%),
+    linear-gradient(135deg, #fbf7f1, #efe3d3);
+}
+
+#app .main-content.no-header > .container {
+  width: 100%;
+  max-width: 470px;
+  margin: 0;
+  padding: clamp(24px, 4.5vw, 42px);
+  border: 1px solid rgb(255 255 255 / 0.7);
+  border-radius: 30px;
+  background: rgb(255 255 255 / 0.9);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow:
+    0 1px 2px rgb(60 40 20 / 0.08),
+    0 40px 80px -36px rgb(60 40 20 / 0.6);
+}
+
+#app .main-content.no-header .title {
+  font-size: clamp(1.6rem, 3.5vw, 2rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+#app .main-content.no-header .field {
+  margin-top: 1.1rem;
+  margin-bottom: 0;
+}
+
+/* campo con la etiqueta dentro: grande al centro y pequeña arriba cuando hay texto o foco */
+#app .main-content.no-header .p-float-label .p-inputtext {
+  min-block-size: 58px;
+  padding: 1.5rem 1rem 0.45rem;
+  border: 1.5px solid #dcd2c5;
+  border-radius: 16px;
+  background: #fff;
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 1rem;
+  transition:
+    border-color 150ms ease-out,
+    box-shadow 150ms ease-out;
+}
+
+#app .main-content.no-header .p-float-label .p-inputtext:hover {
+  border-color: var(--primary-light);
+}
+
+/* el foco lo marca el contorno general de la página; aquí solo se oscurece el borde */
+#app .main-content.no-header .p-float-label .p-inputtext:focus {
+  border-color: var(--primary-color);
+  box-shadow: none;
+}
+
+#app .main-content.no-header .p-float-label .p-inputtext.p-invalid {
+  border-color: var(--danger);
+}
+
+#app .main-content.no-header .p-float-label > label {
+  top: 50%;
+  left: 1rem;
+  margin: 0;
+  translate: 0 -50%;
+  color: var(--ink-soft);
+  font-size: 1rem;
+  line-height: 1;
+  pointer-events: none;
+  transition:
+    top 150ms ease-out,
+    font-size 150ms ease-out,
+    color 150ms ease-out;
+}
+
+#app .main-content.no-header .p-float-label :is(input:focus, input.p-filled, .p-inputwrapper-focus, .p-inputwrapper-filled) ~ label,
+#app .main-content.no-header .p-float-label:has(input:focus, input.p-filled, .p-inputwrapper-focus, .p-inputwrapper-filled) > label {
+  top: 17px;
+  color: var(--primary-color);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+/* selector de tipo de cuenta: un solo borde, igual a los demás campos */
+#app .main-content.no-header .p-float-label .p-dropdown {
+  inline-size: 100%;
+  min-block-size: 58px;
+  border: 1.5px solid #dcd2c5;
+  border-radius: 16px;
+  background: #fff;
+}
+
+#app .main-content.no-header .p-float-label .p-dropdown .p-inputtext {
+  min-block-size: 0;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+}
+
+#app .main-content.no-header .p-float-label .p-dropdown.p-focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 5px rgb(118 85 50 / 0.14);
+}
+
+#app .main-content.no-header small.p-invalid {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+#app .main-content.no-header .registration-question {
+  margin: 1.4rem 0 0.4rem;
+}
+
+#app .main-content.no-header .route-to-registration {
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+#app .main-content.no-header .btn-register {
+  inline-size: 100%;
+  min-block-size: 54px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--primary-color), var(--brand-strong));
+  font-family: var(--font-ui);
+  font-size: 1.05rem;
+  font-weight: 800;
+  box-shadow: 0 14px 26px -14px rgb(118 85 50 / 0.95);
+  transition:
+    box-shadow 150ms ease-out,
+    scale 150ms ease-out,
+    filter 150ms ease-out;
+}
+
+#app .main-content.no-header .btn-register:hover {
+  background: linear-gradient(135deg, var(--primary-color), var(--brand-strong));
+  filter: brightness(1.1);
+  box-shadow: 0 18px 30px -14px rgb(118 85 50 / 1);
+}
+
+#app .main-content.no-header .btn-register:active {
+  scale: 0.98;
+}
+
+/* ---------- 14. Ajustes finos ---------- */
+
+/* en el detalle, la foto acompaña mientras se lee la columna de información */
+@media (min-width: 992px) {
+  #app .product-detail-container .product-image {
+    position: sticky;
+    top: 84px;
+    align-self: flex-start;
+  }
+}
+
+/* tarjetas de las demás pantallas del emprendedor */
+#app :where(.subscription-card, .plan-card, .payment-card, .profile-card, .stats-card) {
+  border-radius: var(--r-lg);
+}

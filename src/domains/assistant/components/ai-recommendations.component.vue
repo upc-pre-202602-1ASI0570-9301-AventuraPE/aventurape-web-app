@@ -2,6 +2,8 @@
 import { onMounted, ref } from 'vue';
 import AiSuggestionCard from './ai-suggestion-card.component.vue';
 import { AiFeaturesApiService } from '../services/ai-features-api.service.js';
+import { followPointer, staggerStyle } from '../utils/motion.js';
+import '../styles/ai-theme.css';
 
 const api = new AiFeaturesApiService();
 
@@ -30,101 +32,94 @@ defineExpose({ load });
 </script>
 
 <template>
-  <section v-if="!failed && (loading || result?.items?.length)" class="ai-recs" data-test="ai-recommendations">
-    <header class="ai-recs-header">
-      <div>
-        <h2>
-          <i class="pi pi-sparkles" aria-hidden="true"></i>
-          Recomendadas para ti
-          <span v-if="result?.aiGenerated" class="ai-badge" data-test="ai-badge">IA</span>
-        </h2>
-        <p v-if="!loading && result?.message" data-test="ai-message">{{ result.message }}</p>
-      </div>
-      <button type="button" class="ai-refresh" :disabled="loading" title="Actualizar recomendaciones"
-              aria-label="Actualizar recomendaciones" data-test="ai-refresh" @click="load">
-        <i class="pi pi-refresh" :class="{ 'pi-spin': loading }"></i>
-      </button>
-    </header>
+  <div v-if="!failed && (loading || result?.items?.length)" class="ai-scroll-reveal ai-recs-wrap">
+    <section
+      class="ai-surface ai-surface--night ai-recs"
+      :aria-busy="loading"
+      aria-labelledby="ai-recs-title"
+      data-test="ai-recommendations"
+      @pointermove="followPointer"
+    >
+      <header class="ai-recs-header">
+        <span class="ai-orb" aria-hidden="true"><i class="pi pi-sparkles"></i></span>
+        <div class="ai-recs-heading">
+          <h2 id="ai-recs-title" class="ai-title">
+            <span class="ai-gradient-text">Recomendadas para ti</span>
+            <span v-if="result?.aiGenerated && !loading" class="ai-badge" data-test="ai-badge">IA</span>
+          </h2>
+          <p v-if="!loading && result?.message" class="ai-subtitle" data-test="ai-message">{{ result.message }}</p>
+          <p v-else-if="loading" class="ai-subtitle">Aventi está revisando tus favoritos y reseñas…</p>
+        </div>
+        <button type="button" class="ai-icon-btn" :disabled="loading" title="Actualizar recomendaciones"
+                aria-label="Actualizar recomendaciones" data-test="ai-refresh" @click="load">
+          <i class="pi pi-refresh" aria-hidden="true"></i>
+        </button>
+      </header>
 
-    <div v-if="loading" class="ai-recs-loading" data-test="ai-loading">
-      <i class="pi pi-spin pi-spinner" aria-hidden="true"></i>
-      <span>Buscando aventuras a tu medida...</span>
-    </div>
-    <div v-else class="ai-recs-grid">
-      <AiSuggestionCard v-for="item in result.items" :key="item.publicationId" :suggestion="item" />
-    </div>
-  </section>
+      <div v-if="loading" class="ai-recs-grid" data-test="ai-loading">
+        <progress class="ai-sr-only" aria-label="Buscando aventuras a tu medida"></progress>
+        <div v-for="n in 4" :key="n" class="ai-recs-skeleton" aria-hidden="true">
+          <div class="ai-skeleton ai-recs-skeleton-img"></div>
+          <div class="ai-skeleton ai-skeleton-line" style="inline-size: 75%"></div>
+          <div class="ai-skeleton ai-skeleton-line" style="inline-size: 50%"></div>
+          <div class="ai-skeleton ai-skeleton-line" style="inline-size: 90%"></div>
+        </div>
+      </div>
+      <div v-else class="ai-recs-grid ai-stagger">
+        <AiSuggestionCard
+          v-for="(item, i) in result.items"
+          :key="item.publicationId"
+          :suggestion="item"
+          :style="staggerStyle(i)"
+        />
+      </div>
+    </section>
+  </div>
 </template>
 
 <style scoped>
-.ai-recs {
+.ai-recs-wrap {
   margin: 0 0 30px;
-  padding: 22px;
-  border-radius: 14px;
-  background: linear-gradient(135deg, var(--primary-lighter), #fff);
-  border: 1px solid rgba(118, 85, 50, 0.12);
-  box-shadow: 0 4px 12px rgba(118, 85, 50, 0.08);
+}
+
+.ai-recs {
+  padding: clamp(18px, 3vw, 28px);
 }
 
 .ai-recs-header {
   display: flex;
-  justify-content: space-between;
   align-items: flex-start;
-  gap: 12px;
-  margin-bottom: 16px;
+  gap: 14px;
+  margin-bottom: 20px;
 }
 
-.ai-recs-header h2 {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: 0;
-  font-size: 1.5rem;
-  color: var(--primary-color);
+.ai-recs-heading {
+  flex: 1;
+  min-inline-size: 0;
 }
 
-.ai-recs-header p {
-  margin: 6px 0 0;
-  color: var(--text-light);
-}
-
-.ai-badge {
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.5px;
-  color: #fff;
-  background: var(--primary-light);
-  border-radius: 10px;
-  padding: 2px 8px;
-}
-
-.ai-refresh {
-  background: #fff;
-  border: 1px solid rgba(118, 85, 50, 0.25);
-  color: var(--primary-color);
-  border-radius: 50%;
-  width: 38px;
-  height: 38px;
-  cursor: pointer;
-  flex-shrink: 0;
-}
-
-.ai-refresh:disabled {
-  cursor: default;
-  opacity: 0.6;
-}
-
-.ai-recs-loading {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--text-light);
-  padding: 20px 0;
+.ai-recs-header .ai-title {
+  font-size: clamp(1.35rem, 2.6vw, 1.75rem);
 }
 
 .ai-recs-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   gap: 18px;
+}
+
+.ai-recs-skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0 0 16px;
+}
+
+.ai-recs-skeleton-img {
+  aspect-ratio: 16 / 10;
+}
+
+.ai-recs-skeleton .ai-skeleton-line {
+  margin-inline: 4px;
 }
 </style>

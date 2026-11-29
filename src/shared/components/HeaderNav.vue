@@ -65,9 +65,14 @@ const getHomeRoute = () => {
   <header class="header-nav">
     <nav class="nav-container">
 
-      <div class="mobile-menu-toggle" @click="toggleMobileMenu">
+      <button type="button" class="mobile-menu-toggle" aria-label="Abrir o cerrar el menú"
+              :aria-expanded="isMobileMenuOpen" @click="toggleMobileMenu">
         <font-awesome-icon icon="bars" />
-      </div>
+      </button>
+      <router-link :to="getHomeRoute()" class="nav-brand" aria-label="AventuraPE, ir al inicio" @click="closeMobileMenu">
+        <img src="@/assets/images/aventurape_logo.png" alt="" width="38" height="30" />
+        <span>AventuraPE</span>
+      </router-link>
 
       <div class="nav-items" :class="{ 'mobile-open': isMobileMenuOpen }">
 

@@ -1,25 +1,12 @@
 <template>
   <div class="product-grid-container">
     <div class="search-section">
-      <div class="search-bar">
-        <div class="search-input-container">
-          <i class="pi pi-search search-icon"></i>
-          <input
-              type="text"
-              v-model="searchQuery"
-              placeholder="Buscar actividades"
-              class="search-input"
-              v-focus
-          />
-          <transition name="fade">
-            <i
-                v-if="searchQuery"
-                class="pi pi-times clear-icon"
-                @click="clearSearch"
-            ></i>
-          </transition>
-        </div>
+      <div class="search-hero">
+        <h1>¿Qué aventura buscas <em>hoy</em>?</h1>
+        <p>Filtra por nombre o cuéntale tu plan ideal a la IA</p>
       </div>
+      <!-- Una sola barra: filtra por nombre al escribir y busca con IA al pulsar Enter -->
+      <AiSmartSearch ref="smartSearch" v-model="searchQuery" v-model:ai-active="aiActive" />
 
       <div class="search-controls">
         <transition name="fade-slide">
@@ -46,9 +33,6 @@
           </button>
         </div>
       </div>
-
-      <!-- Búsqueda en lenguaje natural con IA -->
-      <AiSmartSearch />
     </div>
 
     <transition name="fade-slow" mode="out-in">
@@ -60,7 +44,13 @@
       <div v-else-if="filteredActivities.length === 0" class="no-results" key="empty">
         <i class="pi pi-search"></i>
         <span>No se encontraron actividades para "{{ searchQuery }}"</span>
-        <button class="reset-search-btn" @click="clearSearch">Limpiar búsqueda</button>
+        <span class="no-results-hint">Ningún nombre coincide. Si estás describiendo un plan, deja que la IA lo busque.</span>
+        <div class="no-results-actions">
+          <button type="button" class="ai-btn ai-btn--sm ask-ai-btn" @click="askAi">
+            <i class="pi pi-sparkles" aria-hidden="true"></i> Buscar con IA
+          </button>
+          <button type="button" class="reset-search-btn" @click="clearSearch">Limpiar búsqueda</button>
+        </div>
       </div>
 
       <div v-else class="product-grid" :class="{ 'list-view': viewMode === 'list' }" key="results">
@@ -74,7 +64,12 @@
           >
             <div class="card-content">
               <img :src="activity.image || 'https://primefaces.org/cdn/primevue/images/usercard.png'" :alt="activity.title" />
+              <span class="product-price">S/ {{ activity.price }}</span>
               <div class="product-title">{{ activity.title }}</div>
+              <div class="product-meta">
+                <span><i class="pi pi-clock" aria-hidden="true"></i> {{ activity.timeDuration }} min</span>
+                <span><i class="pi pi-users" aria-hidden="true"></i> {{ activity.cantPeople === 1 ? '1 persona' : `${activity.cantPeople} personas` }}</span>
+              </div>
             </div>
             <div class="hover-overlay" :class="{ active: selectedActivity === activity.id }">
               <button class="detail-btn" @click.stop="goToDetail(activity.id)">DETALLE</button>
@@ -112,6 +107,8 @@ export default {
       activities: [],
       loading: true,
       searchQuery: "",
+      // true mientras se muestran resultados de la IA: la lista de abajo deja de filtrar por nombre
+      aiActive: false,
       viewMode: "grid",
       selectedActivity: null,
       activityApiService: new ActivityApiService()
@@ -120,7 +117,7 @@ export default {
 
   computed: {
     filteredActivities() {
-      if (!this.searchQuery) return this.activities;
+      if (!this.searchQuery || this.aiActive) return this.activities;
 
       const query = this.searchQuery.toLowerCase();
       return this.activities.filter(activity =>
@@ -136,6 +133,10 @@ export default {
       this.$nextTick(() => {
         document.querySelector('.search-input').focus();
       });
+    },
+
+    askAi() {
+      this.$refs.smartSearch?.search();
     },
 
     selectActivity(activityId) {

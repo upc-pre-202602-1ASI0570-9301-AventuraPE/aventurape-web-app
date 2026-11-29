@@ -111,8 +111,21 @@ export default {
   <div class="home-container">
     <!-- Header con título -->
     <header class="home-header">
-      <h1>Descubre tu próxima aventura</h1>
+      <span class="hero-eyebrow"><i class="pi pi-map-marker" aria-hidden="true"></i> Aventuras por todo el Perú</span>
+      <h1>Descubre tu próxima <em>aventura</em></h1>
       <p>Explora actividades emocionantes y conoce a emprendedores locales</p>
+      <div class="hero-actions">
+        <a href="/buscar" class="hero-cta" @click.prevent="$router.push('/buscar')">
+          Explorar aventuras <i class="pi pi-arrow-right" aria-hidden="true"></i>
+        </a>
+        <a href="/favoritos" class="hero-cta hero-cta--ghost" @click.prevent="$router.push('/favoritos')">
+          <i class="pi pi-heart" aria-hidden="true"></i> Mis favoritos
+        </a>
+      </div>
+      <ul class="hero-stats" aria-label="La plataforma en números">
+        <li><strong>{{ activities.length }}</strong> {{ activities.length === 1 ? 'aventura publicada' : 'aventuras publicadas' }}</li>
+        <li><strong>{{ entrepreneurs.length }}</strong> {{ entrepreneurs.length === 1 ? 'emprendedor local' : 'emprendedores locales' }}</li>
+      </ul>
     </header>
 
     <!-- Carrusel de imágenes autoplay -->
@@ -142,7 +155,12 @@ export default {
           <div class="carousel-item">
             <img :src="slotProps.data.image" :alt="slotProps.data.title" />
             <div class="carousel-caption">
+              <span class="carousel-eyebrow"><i class="pi pi-star-fill" aria-hidden="true"></i> Destacada</span>
               <h3>{{ slotProps.data.title }}</h3>
+              <p>{{ slotProps.data.description }}</p>
+              <button type="button" class="carousel-cta" @click="goToActivity(slotProps.data.id)">
+                Ver aventura <i class="pi pi-arrow-right" aria-hidden="true"></i>
+              </button>
             </div>
           </div>
         </template>
